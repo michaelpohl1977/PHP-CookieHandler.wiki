@@ -1,0 +1,56 @@
+[[module:php:cookiehandler:cookiehandlerobjekt|zurück]]
+
+====== CookieHandler ======
+
+===== CookieHandler::WriteTextContent =====
+
+Schreibt den übergebenen Text als Inhalt in einen beim Benutzer gespeicherten Cookie. Optional kann analog zu [[module:php:cookiehandler:cookiehandlerobjekt:cookiehandler_setvalidity|SetValidity()]] hier ein Gültigkeitszeitraum gesetzt werden. \\
+**Hinweis!** Da ein Cookie zum HTTP-Header gehört, muss das Setzen des Cookies VOR jeglicher Ausgabe (auch Leerzeichen etc.) im Skript ausgeführt werden.
+
+----
+==== Beschreibung ====
+
+<code php>
+void WriteTextContent ( $TextContent, [$Days = NULL, [$Hours = NULL, [$Minutes = NULL, [$Seconds = NULL]]]] )
+</code>
+
+----
+==== Parameter ====
+
+  * **$TextContent** \\ Text, der als Inhalt eines Cookies beim Benutzer gesetzt werden soll
+  * **$Days** \\ Optionale Angabe der Tage, die der Cookie gültig sein soll
+  * **$Hours** \\ Optionale Angabe der Stunden, die der Cookie gültig sein soll
+  * **$Minutes** \\ Optionale Angabe der Minuten, die der Cookie gültig sein soll
+  * **$Seconds** \\ Optionale Angabe der Sekunden, die der Cookie gültig sein soll
+
+----
+==== Rückgabe ====
+
+  * keine
+
+----
+==== Exception ====
+
+  * **$CookieHandlerException::EC_WRITEERROR** (103) \\ Der Cookie-Inhalt konnte nicht geschrieben werden
+  * **$CookieHandlerException::EC_INVALIDNUMBER** (102) \\ Einer der übergebenen Gültigkeitsparameter ist keine gültige Zahl
+
+----
+==== Beispiel ====
+
+<code php>
+// Speichert die zuletzt geöffnete Website (verfällt nach Ende der Browsersitzung)
+$LastWebsiteCookie = new CookieHandler ("LastWebsite");
+// Speichert den zuletzt verwendeten User (verfällt nach zwei Stunden)
+$LastUserCookie    = new CookieHandler ("LastUser", 0, 2);
+ 
+try 
+{
+   $LastWebsiteCookie->WriteTextContent ("www.domain.com");
+   $LastUserCookie->WriteTextContent ("user0815");
+}
+catch (CookieHandlerException $e)
+{
+   // [...]
+}   
+</code>
+
